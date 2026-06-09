@@ -779,8 +779,7 @@ async fn nu6_funding_streams_and_coinbase_balance() -> Result<()> {
     );
 
     // Check that the original block template can be submitted successfully
-    let proposal_block =
-        proposal_block_from_template(&valid_original_block_template, None, &net)?;
+    let proposal_block = proposal_block_from_template(&valid_original_block_template, None, &net)?;
 
     let submit_block_response = rpc
         .submit_block(HexData(proposal_block.zcash_serialize_to_vec()?), None)
@@ -856,7 +855,7 @@ async fn nu7_nsm_transactions() -> Result<()> {
 
     tracing::info!("built configured Testnet, starting state service and block verifier");
 
-    let default_test_config = default_test_config(&network)?;
+    let default_test_config = default_test_config(&network);
     let mining_config = default_test_config.mining;
 
     let (state, read_state, latest_chain_tip, _chain_tip_change) =
